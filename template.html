@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carta La Cholita</title>
+    <style>
+        /* Configuración del tamaño de página compacto para celulares */
+        @page {
+            size: 4.25in 7.5in;
+            margin: 0.25in;
+        }
+        
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #fdf8f4; /* Fondo crema suave muy gastronómico */
+            color: #2b1d1d; /* Texto marrón casi negro */
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            background-color: #ffffff;
+            padding: 20px 10px;
+            border-radius: 12px;
+            border: 1px solid #f1e4dc;
+            /* Sombra simulada con bordes inferiores */
+            border-bottom: 4px solid #e65100; 
+        }
+        
+        .logo-title {
+            font-size: 38px;
+            color: #d84315; /* Naranjo terracota elegante */
+            margin: 0;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        .slogan {
+            font-size: 16px;
+            color: #795548;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            font-weight: 300;
+        }
+        
+        .categoria-seccion {
+            margin-bottom: 25px;
+        }
+        
+        .categoria-titulo {
+            font-size: 22px;
+            color: #ffffff;
+            background-color: #d84315; /* Fondo sólido naranja */
+            padding: 6px 14px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Estructura rústica usando tablas invisibles para alinear perfectamente */
+        .tabla-producto {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        
+        .col-nombre {
+            font-size: 18px;
+            font-weight: bold;
+            color: #3e2723;
+            text-align: left;
+            vertical-align: bottom;
+        }
+        
+        .col-puntos {
+            font-size: 16px;
+            color: #bcaaa4;
+            text-align: center;
+            vertical-align: bottom;
+            padding-bottom: 2px;
+        }
+        
+        .col-precio {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e65100;
+            text-align: right;
+            width: 80px;
+            vertical-align: bottom;
+        }
+        
+        .desc-row {
+            font-size: 13px;
+            color: #6d4c41;
+            padding-top: 2px;
+            padding-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .badge {
+            background-color: #ffb300;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1 class="logo-title">LA CHOLITA</h1>
+        <p class="slogan">¡Disfrute del Buen Sabor!</p>
+    </div>
+
+    {% for cat in categorias %}
+    <div class="categoria-seccion">
+        <h2 class="categoria-titulo">{{ cat.nombre }}</h2>
+        
+        {% for item in cat.productos %}
+        <table class="tabla-producto" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+                <td class="col-nombre">
+                    {{ item.nombre }}
+                    {% if item.etiqueta %}
+                        <span class="badge">{{ item.etiqueta }}</span>
+                    {% endif %}
+                </td>
+                <td class="col-puntos">....................................................................................................</td>
+                <td class="col-precio">${{ formatear_precio(item.precio) }}</td>
+            </tr>
+            <tr>
+                <td colspan="3" class="desc-row">
+                    {{ item.descripcion }}
+                </td>
+            </tr>
+        </table>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+</body>
+</html>

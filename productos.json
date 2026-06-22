@@ -1,0 +1,32 @@
+{
+  "categorias": [
+    {
+      "nombre": "Empanadas",
+      "productos": [
+        {
+          "nombre": "Empanada de Pino Horno",
+          "descripcion": "Tradicional de carne picada horneada en el día.",
+          "precio": 2500,
+          "etiqueta": "ESTRELLA"
+        },
+        {
+          "nombre": "Empanada Queso Frita",
+          "descripcion": "Queso mantecoso derretido en masa crujiente.",
+          "precio": 2000,
+          "etiqueta": null
+        }
+      ]
+    },
+    {
+      "nombre": "Pastelería",
+      "productos": [
+        {
+          "nombre": "Torta Tres Leches",
+          "descripcion": "Exquisita torta húmeda con suave merengue suizo.",
+          "precio": 4900,
+          "etiqueta": "¡NUEVO!"
+        }
+      ]
+    }
+  ]
+}
